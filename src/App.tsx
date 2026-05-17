@@ -10,6 +10,8 @@ import MemoryCard from "./components/MemoryCard";
 import MemoryModal from "./components/MemoryModal";
 import ZigZagTimeline from "./components/ZigZagTimeline";
 import LoveLetterModal from "./components/LoveLetterModal";
+import EnglandPlanet from "./components/EnglandPlanet";
+import BirthdayDinnerLetter from "./components/BirthdayDinnerLetter";
 
 import type { Memory } from "./types/memory";
 
@@ -22,7 +24,7 @@ export default function App() {
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
+  const [showBirthdayLetter, setShowBirthdayLetter] = useState(false);
   // Load from S3 directly
   useEffect(() => {
     async function load() {
@@ -71,7 +73,7 @@ export default function App() {
     <div className="relative min-h-screen text-zinc-100">
       <StarField />
       <Astronaut onClick={() => setShowLetter(true)} />
-
+      <EnglandPlanet onClick={() => setShowBirthdayLetter(true)} />
       <div className="relative z-30">
         <header className="sticky top-0 z-40 border-b border-zinc-800/80 bg-zinc-950/70 backdrop-blur">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 p-3">
@@ -148,6 +150,9 @@ export default function App() {
 
       {active && <MemoryModal memory={active} onClose={() => setActive(null)} />}
       {showLetter && <LoveLetterModal onClose={() => setShowLetter(false)} />}
+      {showBirthdayLetter && (
+  <BirthdayDinnerLetter onClose={() => setShowBirthdayLetter(false)} />
+)}
     </div>
   );
 }
