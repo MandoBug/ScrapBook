@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the scrapbook backup every night
+
+[Timer]
+OnCalendar=*-*-* 03:00:00
+# if the box was off at 3am, run as soon as it's back on
+Persistent=true
+RandomizedDelaySec=15m
+
+[Install]
+WantedBy=timers.target
