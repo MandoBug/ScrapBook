@@ -14,6 +14,7 @@ import EnglandPlanet from "./components/EnglandPlanet";
 import BirthdayDinnerLetter from "./components/BirthdayDinnerLetter";
 
 import type { Memory } from "./types/memory";
+import { MEDIA_BASE } from "./config";
 
 export default function App() {
   const [q, setQ] = useState("");
@@ -25,17 +26,16 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [showBirthdayLetter, setShowBirthdayLetter] = useState(false);
-  // Load from S3 directly
+  // Load memories.json from the media server
   useEffect(() => {
     async function load() {
       try {
         setLoading(true);
         setError(null);
 
-        const res = await fetch(
-          "https://mando-scrapbook-gf.s3.us-west-1.amazonaws.com/memories.json",
-          { cache: "no-store" }
-        );
+        const res = await fetch(`${MEDIA_BASE}/memories.json`, {
+          cache: "no-store",
+        });
 
         if (!res.ok) throw new Error("Failed to load memories");
 
