@@ -1,4 +1,5 @@
 // src/types/memory.ts
+import { MEDIA_BASE } from "../config";
 
 export type RawMedia =
   | {
@@ -26,11 +27,9 @@ export type Memory = {
   photos: RawMedia[];
 };
 
-const S3_BASE =
-  "https://mando-scrapbook-gf.s3.us-west-1.amazonaws.com";
 
 /**
- * Convert raw S3 media entries into browser-ready URLs
+ * Convert raw media entries (s3Key paths) into browser-ready URLs
  */
 export function normalizeMedia(
   photos: RawMedia[] | undefined
@@ -42,16 +41,16 @@ export function normalizeMedia(
       if (p.kind === "image") {
         return {
           kind: "image",
-          url: `${S3_BASE}/${p.s3Key}`,
+          url: `${MEDIA_BASE}/${p.s3Key}`,
         };
       }
 
       if (p.kind === "video") {
         return {
           kind: "video",
-          url: `${S3_BASE}/${p.s3Key}`,
+          url: `${MEDIA_BASE}/${p.s3Key}`,
           poster: p.posterS3Key
-            ? `${S3_BASE}/${p.posterS3Key}`
+            ? `${MEDIA_BASE}/${p.posterS3Key}`
             : undefined,
         };
       }
