@@ -1,0 +1,10 @@
+[Unit]
+Description=Back up the scrapbook to Google Drive
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=mando
+# copy never deletes anything in drive, so a mistake on the box can't wipe the backup
+ExecStart=/usr/bin/rclone copy /srv/scrapbook gdrive:homelab-backups/scrapbook --transfers 4 --log-level INFO
